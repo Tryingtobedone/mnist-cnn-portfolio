@@ -10,3 +10,6 @@ __pycache__/
 artifacts/
 data/
 *.keras
+
+# Private academic original
+notebooks/_Practice Lab 3_240712999.ipynb
