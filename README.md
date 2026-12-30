@@ -1,205 +1,206 @@
-# MNIST CNN: From Academic Notebook to ML Engineering Repository
+k# MNIST CNN Portfolio
 
-This repository refactors an individual academic MNIST practical into a small, testable machine-learning codebase. The sanitized academic notebook remains the primary source of truth for the preprocessing and experiments; the Python package makes those steps reusable and reproducible.
+An interactive handwritten digit recognition project built with Python, TensorFlow, and Streamlit. This project explores three neural network architectures trained on the MNIST dataset and provides an interactive environment to inspect their predictions and internal behavior.
 
-## Preserved academic results
+## Features
 
-| Model | Test accuracy | Parameters |
-| --- | ---: | ---: |
-| Fully Connected Network | **97.61%** | 101,770 |
-| Baseline CNN | **98.79%** | 124,670 |
+- **Interactive Drawing Canvas** — Draw handwritten digits directly in the browser.
+- **Image Upload** — Upload PNG or JPEG images for recognition.
+- **Image Preprocessing** — Image normalization, inversion, centering, and resizing.
+- **Model Comparison** — Compare predictions from three trained neural network architectures.
+- **Prediction Probabilities** — Inspect confidence scores and probability distributions.
+- **Neural Network Visualization** — Explore actual activations and learned-weight contributions.
+- **Animated Contribution Pathways** — Observe selected positive contribution pathways supporting the predicted class.
+- **Prediction History** — Review previous predictions during the current session.
+- **Model Information** — Inspect architecture details and benchmark metrics.
 
-These are historical results recorded in the original notebook, not newly reproduced results from this package. No result is inferred or silently changed.
+## Neural Network Visualization
 
-### Separate challenge experiments
+The application includes an interactive visualization of neural network behavior using actual model activations and learned weights.
 
-The notebook also contains a distinct challenge CNN and dropout sweep. These are not part of the baseline comparison:
+The visualization presents:
 
-| Experiment | Test accuracy |
-| --- | ---: |
-| Standalone challenge model, dropout 0.5 | **98.96%** |
-| Dropout sweep, rate 0.0 | **98.76%** |
-| Dropout sweep, rate 0.3 | **99.09%** |
-| Dropout sweep, rate 0.5 | **98.99%** |
+- Input features.
+- Selected hidden neurons.
+- Output neurons representing digits 0–9.
+- Positive contribution pathways supporting the predicted class.
+- Animated cyan pathways illustrating selected signal contributions.
 
-The two `0.5` entries reflect separate notebook runs: the standalone challenge run and the dropout sweep. They are preserved as separate provenance records. The package supports this architecture as `--model challenge`, but these metrics must not be described as reproduced until that command is explicitly executed and reviewed.
+The visualization is an educational representation of selected activation and weight contributions, not a complete causal explanation of the model's decisions.
 
-The experiments use the standard MNIST split: 60,000 training images and 10,000 test images.
+## Model Architectures
 
-## Methodology
+| Model | Architecture | Parameters |
+|---|---|---:|
+| Fully Connected Network | Flatten → Dense(128, ReLU) → Dense(10, Softmax) | 101,770 |
+| Baseline CNN | Conv2D(24) → MaxPool → Conv2D(36) → MaxPool → Flatten → Dense(128) → Dense(10) | 124,670 |
+| Challenge CNN | Conv2D(32) → MaxPool → Conv2D(64) → MaxPool → Conv2D(64) → Flatten → Dense(64) → Dropout → Dense(10) | 93,322 |
 
-The source notebook loads `tf.keras.datasets.mnist`, adds a channel dimension, converts images to `float32`, and scales pixels from `[0, 255]` to `[0, 1]`. Labels are stored as `int64`. Both models use Adam (`learning_rate=1e-3`), sparse categorical cross-entropy, batch size 64, and five epochs.
+## Model Performance
 
-The preserved CNN is:
+Results from the recorded Phase 2 experiment:
 
-`Conv2D(24, 3x3, ReLU) -> MaxPooling2D(2x2) -> Conv2D(36, 3x3, ReLU) -> MaxPooling2D(2x2) -> Flatten -> Dense(128, ReLU) -> Dense(10, softmax)`
+| Model | Training Accuracy | Test Accuracy | Test Loss |
+|---|---:|---:|---:|
+| Fully Connected Network | 98.47% | 97.44% | 0.08105 |
+| Baseline CNN | 99.41% | 98.80% | 0.03860 |
+| Challenge CNN | 98.77% | 99.10% | 0.03257 |
 
-The separate challenge CNN is:
+The Challenge CNN achieved the highest test accuracy in this experiment.
 
-`Conv2D(32) -> MaxPooling2D -> Conv2D(64) -> MaxPooling2D -> Conv2D(64) -> Flatten -> Dense(64) -> Dropout -> Dense(10, softmax)`
+These values represent recorded experiment results. They should not be interpreted as independently reproduced benchmarks unless the corresponding training process has been executed and verified.
 
-## Repository layout
+## Experiment Methodology
+
+The project uses the MNIST dataset, consisting of 60,000 training images and 10,000 test images.
+
+The preprocessing pipeline:
+
+- Adds a channel dimension to grayscale images.
+- Converts pixel values to `float32`.
+- Normalizes pixel values from `[0, 255]` to `[0, 1]`.
+- Preserves integer class labels for sparse categorical classification.
+
+Three neural network architectures were explored:
+
+1. Fully Connected Network.
+2. Baseline Convolutional Neural Network.
+3. Challenge Convolutional Neural Network.
+
+The experiments compare model performance using training accuracy, test accuracy, and test loss.
+
+## Project Structure
 
 ```text
-src/mnist_cnn/
-  config.py        typed experiment configuration
-  data.py          MNIST loading and preprocessing
-  models.py        fully connected and baseline CNN architectures
-  training.py      compilation, fitting, and checkpoint callbacks
-  evaluation.py    metrics, confusion matrix, and classification report
-  visualization.py training/validation plots
-  inference.py     checkpoint loading and single/batch prediction
-scripts/            train, evaluate, and infer entry points
-tests/              pytest unit tests
-  notebooks/          sanitized academic source and notebook documentation
+mnist-cnn-portfolio/
+├── app/
+│   ├── components/
+│   │   ├── drawing_canvas.py
+│   │   ├── history_view.py
+│   │   ├── neural_visualization.py
+│   │   ├── prediction_view.py
+│   │   └── preprocessing_view.py
+│   ├── services/
+│   │   └── app_service.py
+│   └── streamlit_app.py
+├── artifacts/
+│   └── checkpoints/
+│       ├── fc.keras
+│       ├── cnn.keras
+│       ├── challenge.keras
+│       └── metadata.json
+├── notebooks/
+│   ├── mnist_academic_source.ipynb
+│   └── neural_network_visualization_lab.ipynb
+├── src/
+│   └── mnist_cnn/
+├── tests/
+├── pyproject.toml
+└── README.md
 ```
 
-## Setup
+## Installation
 
-### Tested environment
+Clone the repository:
 
-The repository was runtime-verified in the following environment:
+```bash
+git clone https://github.com/Tryingtobedone/mnist-cnn-portfolio.git
+cd mnist-cnn-portfolio
+```
 
-- Python 3.13.7
-- TensorFlow 2.21.0
-
-These are the tested versions, not the only supported versions. The declared compatibility ranges remain in `pyproject.toml` and the dependency files.
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+```
+
+Activate the environment.
+
+Linux / macOS / WSL:
+
+```bash
+source .venv/bin/activate
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the project dependencies:
+
+```bash
 python -m pip install -e .
 ```
 
-## Commands
-
-Run the test suite and lint checks:
+Install the Streamlit application dependencies if they are not included in the project installation:
 
 ```bash
-pytest
-ruff check src tests scripts
+python -m pip install streamlit streamlit-drawable-canvas
 ```
 
-Train the preserved CNN (downloads MNIST and performs real model training):
+## Model Checkpoints
 
-```bash
-python scripts/train.py --model cnn
-# after `pip install -e .`, the equivalent installed command is:
-mnist-train --model cnn
+The application requires trained model checkpoints in:
+
+```text
+artifacts/checkpoints/
 ```
 
-The supported model names are `fc`, `cnn`, and `challenge`. The default configuration preserves the original five-epoch baseline protocol. Training is intentionally opt-in and is not run by CI.
+Expected files:
 
-Generate the confusion matrix and classification report from a checkpoint:
+- `fc.keras`
+- `cnn.keras`
+- `challenge.keras`
+- `metadata.json`
 
-```bash
-python scripts/evaluate.py --checkpoint artifacts/checkpoints/cnn.keras
-```
+These local model artifacts are required for inference and are not necessarily included in the Git repository.
 
-Run inference on an `.npy` batch shaped `(N, 28, 28)` or `(N, 28, 28, 1)`:
+Make sure the checkpoint files are available in the expected directory before launching the application.
 
-```bash
-python scripts/infer.py --checkpoint artifacts/checkpoints/cnn.keras --input path/to/images.npy
-```
+## Running the Application
 
-Training is intentionally not run as part of repository setup or CI. It downloads the dataset, uses TensorFlow memory, and can take minutes on CPU; use the command above only when you approve the compute cost. The refactored default keeps the academic training protocol (`validation_split=0.0`). Pass `--validation-split 0.1` when a separate validation curve is desired; that is an operational diagnostic and is not the published academic run.
-
-## Architecture and engineering notes
-
-- Configuration is centralized in `ExperimentConfig` and can be overridden with CLI flags.
-- `preprocess_images()` accepts only raw `(N, 28, 28)` or `(N, 28, 28, 1)` MNIST arrays with pixel values in `[0, 255]`.
-- Checkpoints are saved in Keras `.keras` format and can be loaded without rebuilding the architecture manually.
-- Evaluation writes a confusion matrix image, a text classification report, and a JSON metrics summary.
-- Training visualization writes loss and accuracy plots. When validation data is supplied, validation series are included automatically.
-- Tests cover preprocessing, model structure, model dispatch, forward passes, inference contracts, configuration validation, checkpoint callbacks, checkpoint round-tripping, visualization, and metric validation.
-
-## Prediction engine
-
-The backend prediction engine is independent of Streamlit and is ready for the
-future application layer. `mnist_cnn.image_processing` accepts PIL images,
-NumPy arrays, PNG/JPEG bytes, and image paths. It converts RGB/RGBA input to
-grayscale, handles transparent backgrounds, normalizes polarity to a white
-digit on black, crops margins, preserves aspect ratio, resizes the digit, and
-returns a centered `float32` tensor shaped `(1, 28, 28, 1)` with values in
-`[0, 1]`. Passing `include_stages=True` also exposes intermediate arrays for
-visual inspection.
-
-`ModelRegistry` lazily loads and caches only the three trained `.keras`
-checkpoints. It validates input/output shapes, parameter counts from
-`metadata.json`, and the ten-class probability contract; missing or invalid
-checkpoints raise a clear error instead of creating random models.
-
-`PredictionService.predict_one(image, model_ids=None)` preprocesses one image
-and returns a `PredictionComparison` containing each model's ID, display name,
-predicted digit, Softmax confidence, ten probabilities, and inference time in
-milliseconds. Confidence is a probability, not a guarantee of correctness.
-The preprocessing pipeline is designed for ordinary handwritten images, not as
-a claim that user-drawn accuracy equals the MNIST test accuracy.
-
-## Run the Streamlit application
-
-With the existing WSL environment activated, install the app dependencies and
-launch the local interface:
+Start the Streamlit application:
 
 ```bash
-source ~/deep-learning/.venv/bin/activate
-python -m pip install -r requirements-app.txt
 streamlit run app/streamlit_app.py
 ```
 
-The application uses separate drawing-canvas and image-upload controls, but
-both pass through the same preprocessing and prediction service. It loads the
-existing checkpoints on demand and caches them for the Streamlit process. Cloud
-deployment is not configured by this repository yet.
+Open the local URL displayed in the terminal.
 
-## Reproducibility, provenance, and third-party software
+Basic usage:
 
-The public provenance notebook is [`notebooks/mnist_academic_source.ipynb`](notebooks/mnist_academic_source.ipynb). It is a sanitized copy of an individually completed university practical and contains both student implementation and course-provided starter material. The original notebook is privately preserved and intentionally excluded from the public repository. Historical notebook metrics are retained as historical records and are not claimed as newly reproduced by the refactored package.
+1. Draw a digit or upload an image.
+2. Click **Recognize Digit**.
+3. Compare the predictions from all three models.
+4. Inspect preprocessing stages and prediction probabilities.
+5. Explore the neural network visualization and contribution pathways.
 
-The project uses third-party software and data, including TensorFlow/Keras, NumPy, Matplotlib, scikit-learn, and the MNIST benchmark dataset loaded through `tf.keras.datasets.mnist`. Their respective documentation, attribution requirements, and terms should be consulted independently; this repository does not claim ownership of those components.
+## Running Tests
 
-No `LICENSE` file is included. The confirmed permission to publish this academic material does not grant unrestricted reuse of third-party components or automatically define a license for the repository as a whole. Obtain permission before redistributing or reusing material beyond the intended portfolio publication.
+Run the complete test suite:
 
-## Limitations
-
-MNIST is a clean, low-resolution benchmark and does not represent handwriting variation in production settings. The repository does not include model versioning, experiment tracking, a production serving layer, or a held-out external dataset. Reported academic metrics are retained as historical results and should not be treated as a newly reproduced benchmark until the training command is run and its generated artifacts are reviewed.
-
-## Intended initial public repository manifest
-
-The initial public release is intended to contain exactly:
-
-```text
-.github/workflows/ci.yml
-.gitignore
-LEARNING_GUIDE.md
-README.md
-notebooks/README.md
-notebooks/mnist_academic_source.ipynb
-pyproject.toml
-requirements.txt
-requirements-dev.txt
-scripts/evaluate.py
-scripts/infer.py
-scripts/train.py
-src/mnist_cnn/__init__.py
-src/mnist_cnn/cli.py
-src/mnist_cnn/config.py
-src/mnist_cnn/data.py
-src/mnist_cnn/evaluation.py
-src/mnist_cnn/inference.py
-src/mnist_cnn/models.py
-src/mnist_cnn/training.py
-src/mnist_cnn/visualization.py
-tests/test_checkpoint.py
-tests/test_config.py
-tests/test_data.py
-tests/test_evaluation.py
-tests/test_inference.py
-tests/test_models.py
-tests/test_training.py
-tests/test_visualization.py
+```bash
+pytest -v
 ```
 
-The private original notebook, generated caches, packaging metadata, checkpoints, downloaded data, and temporary files are excluded from this manifest.
+Check code quality:
+
+```bash
+ruff check app src
+```
+
+Check formatting:
+
+```bash
+ruff format --check app src
+```
+
+## Academic Source and Provenance
+
+The notebook [`notebooks/mnist_academic_source.ipynb`](notebooks/mnist_academic_source.ipynb) preserves the academic source material behind the original MNIST practical.
+
+It contains student implementation and course-provided starter material. The original private notebook is not included in this public repository.
+
+The portfolio application and supporting Python modules extend

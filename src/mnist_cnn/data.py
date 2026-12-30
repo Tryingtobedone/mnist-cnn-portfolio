@@ -13,9 +13,7 @@ def preprocess_images(images: np.ndarray) -> np.ndarray:
     """
     array = np.asarray(images)
     if array.ndim not in (3, 4):
-        raise ValueError(
-            f"expected a 3D (N, 28, 28) or 4D (N, 28, 28, 1) array, got {array.shape}"
-        )
+        raise ValueError(f"expected a 3D (N, 28, 28) or 4D (N, 28, 28, 1) array, got {array.shape}")
     if array.ndim == 3:
         array = np.expand_dims(array, axis=-1)
     if array.shape[1:] != (28, 28, 1):

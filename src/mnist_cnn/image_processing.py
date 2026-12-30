@@ -61,9 +61,9 @@ def _array_to_grayscale(image: np.ndarray) -> np.ndarray:
     if array.shape[-1] == 4:
         rgb, alpha = array[..., :3], array[..., 3:4]
         array = rgb * alpha
-    return (
-        0.299 * array[..., 0] + 0.587 * array[..., 1] + 0.114 * array[..., 2]
-    ).astype(np.float32)
+    return (0.299 * array[..., 0] + 0.587 * array[..., 1] + 0.114 * array[..., 2]).astype(
+        np.float32
+    )
 
 
 def _to_grayscale(image: Any) -> np.ndarray:
@@ -94,9 +94,7 @@ def _to_grayscale(image: Any) -> np.ndarray:
 
 def _normalize_polarity(grayscale: np.ndarray) -> np.ndarray:
     height, width = grayscale.shape
-    border = np.concatenate(
-        [grayscale[0, :], grayscale[-1, :], grayscale[:, 0], grayscale[:, -1]]
-    )
+    border = np.concatenate([grayscale[0, :], grayscale[-1, :], grayscale[:, 0], grayscale[:, -1]])
     # The border is a reliable background estimate for canvas and uploaded
     # images with margins. White-background documents are inverted.
     if float(np.median(border)) > 0.5:

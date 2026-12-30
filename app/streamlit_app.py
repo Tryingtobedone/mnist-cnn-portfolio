@@ -14,6 +14,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from app.components.drawing_canvas import render_drawing_canvas  # noqa: E402
 from app.components.history_view import add_history_entry, initialize_history, render_history  # noqa: E402
+from app.components.neural_visualization import render_neural_visualization  # noqa: E402
 from app.components.prediction_view import render_prediction_comparison  # noqa: E402
 from app.components.preprocessing_view import render_preprocessing  # noqa: E402
 from app.services.app_service import get_prediction_service, load_metadata  # noqa: E402
@@ -110,7 +111,14 @@ def main() -> None:
         st.divider()
         st.header("Prediction comparison")
         render_prediction_comparison(st.session_state["latest_comparison"])
+
         render_preprocessing(st.session_state["latest_preprocessing"])
+
+        st.divider()
+        render_neural_visualization(
+            tensor=st.session_state["latest_preprocessing"].tensor,
+            prediction_service=get_prediction_service(),
+        )
 
     _render_model_info()
     render_history()

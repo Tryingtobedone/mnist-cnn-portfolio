@@ -16,8 +16,7 @@ def evaluate_predictions(y_true, probabilities: np.ndarray, num_classes: int = 1
         raise ValueError(f"y_true must be a 1D array, got shape {y_true.shape}")
     if probabilities.ndim != 2:
         raise ValueError(
-            f"probabilities must be a 2D array shaped (N, {num_classes}), "
-            f"got {probabilities.shape}"
+            f"probabilities must be a 2D array shaped (N, {num_classes}), got {probabilities.shape}"
         )
     if probabilities.shape[0] != y_true.shape[0]:
         raise ValueError("y_true and probabilities must contain the same number of samples")
@@ -56,7 +55,8 @@ def save_evaluation(metrics: dict, output_dir: str | Path) -> None:
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     (directory / "classification_report.txt").write_text(
-        metrics["classification_report_text"], encoding="utf-8")
+        metrics["classification_report_text"], encoding="utf-8"
+    )
     matrix = np.asarray(metrics["confusion_matrix"])
     figure, axis = plt.subplots(figsize=(7, 6))
     image = axis.imshow(matrix, cmap="Blues")
