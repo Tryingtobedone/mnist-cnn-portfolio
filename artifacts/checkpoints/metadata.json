@@ -1,0 +1,164 @@
+{
+  "manifest_version": 1,
+  "created_at_utc": "2026-12-30T13:21:05.0453254Z",
+  "environment": {
+    "python_version": "3.13.7",
+    "tensorflow_version": "2.21.0",
+    "numpy_version": "2.5.4",
+    "execution_environment": "WSL Ubuntu / ~/deep-learning/.venv"
+  },
+  "models": [
+    {
+      "model_id": "fc",
+      "display_name": "Fully Connected Network",
+      "architecture_description": "Flatten -> Dense(128, ReLU) -> Dense(10, Softmax)",
+      "parameter_count": 101770,
+      "input_shape": [28, 28, 1],
+      "num_classes": 10,
+      "checkpoint_filename": "fc.keras",
+      "checkpoint_format": "keras",
+      "checkpoint_file_size_bytes": 1244533,
+      "historical_metrics": {
+        "accuracy": 0.9761,
+        "loss": 0.0825360864,
+        "provenance": "Original academic notebook"
+      },
+      "reproduced_metrics": {
+        "final_training_accuracy": 0.9846833348274231,
+        "final_training_loss": 0.053476445376873016,
+        "test_accuracy": 0.974399983882904,
+        "test_loss": 0.08105408400297165
+      },
+      "training_configuration": {
+        "seed": 42,
+        "batch_size": 64,
+        "epochs": 5,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "loss": "sparse_categorical_crossentropy",
+        "validation_split": 0.0,
+        "checkpoint_monitor": "accuracy",
+        "save_best_only": true
+      },
+      "training_duration_seconds": 15.808585656001014,
+      "training_timestamp_utc": "2026-12-30T13:18:16Z",
+      "checkpoint_verification_status": "verified",
+      "checkpoint_verification": {
+        "exists_and_nonempty": true,
+        "loaded_with_actual_loader": true,
+        "architecture_name": "fully_connected",
+        "parameter_count_matches": true,
+        "input_shape_matches": true,
+        "prediction_shape": [1, 10],
+        "probabilities_finite": true,
+        "probabilities_in_range": true,
+        "probabilities_sum_approximately_one": true,
+        "predicted_class_valid": true
+      }
+    },
+    {
+      "model_id": "cnn",
+      "display_name": "Baseline CNN",
+      "architecture_description": "Conv2D(24, 3x3, ReLU) -> MaxPooling2D(2x2) -> Conv2D(36, 3x3, ReLU) -> MaxPooling2D(2x2) -> Flatten -> Dense(128, ReLU) -> Dense(10, Softmax)",
+      "parameter_count": 124670,
+      "input_shape": [28, 28, 1],
+      "num_classes": 10,
+      "checkpoint_filename": "cnn.keras",
+      "checkpoint_format": "keras",
+      "checkpoint_file_size_bytes": 1533668,
+      "historical_metrics": {
+        "accuracy": 0.9879,
+        "loss": 0.0382885225,
+        "provenance": "Original academic notebook"
+      },
+      "reproduced_metrics": {
+        "final_training_accuracy": 0.9940833449363708,
+        "final_training_loss": 0.02018319070339203,
+        "test_accuracy": 0.9879999756813049,
+        "test_loss": 0.038597915321588516
+      },
+      "training_configuration": {
+        "seed": 42,
+        "batch_size": 64,
+        "epochs": 5,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "loss": "sparse_categorical_crossentropy",
+        "validation_split": 0.0,
+        "checkpoint_monitor": "accuracy",
+        "save_best_only": true
+      },
+      "training_duration_seconds": 57.8190661410008,
+      "training_timestamp_utc": "2026-12-30T13:19:15Z",
+      "checkpoint_verification_status": "verified",
+      "checkpoint_verification": {
+        "exists_and_nonempty": true,
+        "loaded_with_actual_loader": true,
+        "architecture_name": "baseline_cnn",
+        "parameter_count_matches": true,
+        "input_shape_matches": true,
+        "prediction_shape": [1, 10],
+        "probabilities_finite": true,
+        "probabilities_in_range": true,
+        "probabilities_sum_approximately_one": true,
+        "predicted_class_valid": true
+      }
+    },
+    {
+      "model_id": "challenge",
+      "display_name": "Challenge CNN",
+      "architecture_description": "Conv2D(32) -> MaxPooling2D -> Conv2D(64) -> MaxPooling2D -> Conv2D(64) -> Flatten -> Dense(64) -> Dropout(0.5) -> Dense(10, Softmax)",
+      "parameter_count": 93322,
+      "input_shape": [28, 28, 1],
+      "num_classes": 10,
+      "checkpoint_filename": "challenge.keras",
+      "checkpoint_format": "keras",
+      "checkpoint_file_size_bytes": 1165400,
+      "historical_metrics": {
+        "standalone_challenge": {
+          "accuracy": 0.9896,
+          "provenance": "Original academic notebook standalone challenge run, dropout 0.5"
+        },
+        "dropout_sweep": [
+          {"dropout_rate": 0.0, "accuracy": 0.9876},
+          {"dropout_rate": 0.3, "accuracy": 0.9909},
+          {"dropout_rate": 0.5, "accuracy": 0.9899}
+        ],
+        "provenance": "Original academic notebook; standalone and sweep results are separate experiments"
+      },
+      "reproduced_metrics": {
+        "final_training_accuracy": 0.9876499772071838,
+        "final_training_loss": 0.045811861753463745,
+        "test_accuracy": 0.9909999966621399,
+        "test_loss": 0.03256684169173241
+      },
+      "training_configuration": {
+        "seed": 42,
+        "batch_size": 64,
+        "epochs": 5,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "loss": "sparse_categorical_crossentropy",
+        "validation_split": 0.0,
+        "dropout_rate": 0.5,
+        "checkpoint_monitor": "accuracy",
+        "save_best_only": true
+      },
+      "training_duration_seconds": 88.63908700000138,
+      "training_timestamp_utc": "2026-12-30T13:20:46Z",
+      "checkpoint_verification_status": "verified",
+      "checkpoint_verification": {
+        "exists_and_nonempty": true,
+        "loaded_with_actual_loader": true,
+        "architecture_name": "challenge_cnn",
+        "parameter_count_matches": true,
+        "input_shape_matches": true,
+        "prediction_shape": [1, 10],
+        "probabilities_finite": true,
+        "probabilities_in_range": true,
+        "probabilities_sum_approximately_one": true,
+        "predicted_class_valid": true
+      }
+    }
+  ]
+}
