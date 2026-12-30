@@ -115,6 +115,45 @@ Training is intentionally not run as part of repository setup or CI. It download
 - Training visualization writes loss and accuracy plots. When validation data is supplied, validation series are included automatically.
 - Tests cover preprocessing, model structure, model dispatch, forward passes, inference contracts, configuration validation, checkpoint callbacks, checkpoint round-tripping, visualization, and metric validation.
 
+## Prediction engine
+
+The backend prediction engine is independent of Streamlit and is ready for the
+future application layer. `mnist_cnn.image_processing` accepts PIL images,
+NumPy arrays, PNG/JPEG bytes, and image paths. It converts RGB/RGBA input to
+grayscale, handles transparent backgrounds, normalizes polarity to a white
+digit on black, crops margins, preserves aspect ratio, resizes the digit, and
+returns a centered `float32` tensor shaped `(1, 28, 28, 1)` with values in
+`[0, 1]`. Passing `include_stages=True` also exposes intermediate arrays for
+visual inspection.
+
+`ModelRegistry` lazily loads and caches only the three trained `.keras`
+checkpoints. It validates input/output shapes, parameter counts from
+`metadata.json`, and the ten-class probability contract; missing or invalid
+checkpoints raise a clear error instead of creating random models.
+
+`PredictionService.predict_one(image, model_ids=None)` preprocesses one image
+and returns a `PredictionComparison` containing each model's ID, display name,
+predicted digit, Softmax confidence, ten probabilities, and inference time in
+milliseconds. Confidence is a probability, not a guarantee of correctness.
+The preprocessing pipeline is designed for ordinary handwritten images, not as
+a claim that user-drawn accuracy equals the MNIST test accuracy.
+
+## Run the Streamlit application
+
+With the existing WSL environment activated, install the app dependencies and
+launch the local interface:
+
+```bash
+source ~/deep-learning/.venv/bin/activate
+python -m pip install -r requirements-app.txt
+streamlit run app/streamlit_app.py
+```
+
+The application uses separate drawing-canvas and image-upload controls, but
+both pass through the same preprocessing and prediction service. It loads the
+existing checkpoints on demand and caches them for the Streamlit process. Cloud
+deployment is not configured by this repository yet.
+
 ## Reproducibility, provenance, and third-party software
 
 The public provenance notebook is [`notebooks/mnist_academic_source.ipynb`](notebooks/mnist_academic_source.ipynb). It is a sanitized copy of an individually completed university practical and contains both student implementation and course-provided starter material. The original notebook is privately preserved and intentionally excluded from the public repository. Historical notebook metrics are retained as historical records and are not claimed as newly reproduced by the refactored package.
