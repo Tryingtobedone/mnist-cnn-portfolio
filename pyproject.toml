@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mnist-cnn-portfolio"
+version = "0.1.0"
+description = "A modular TensorFlow refactor of an academic MNIST CNN project"
+requires-python = ">=3.10"
+dependencies = [
+  "tensorflow>=2.15,<3",
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+  "scikit-learn>=1.3",
+]
+
+[project.scripts]
+mnist-train = "mnist_cnn.cli:train_main"
+mnist-evaluate = "mnist_cnn.cli:evaluate_main"
+mnist-infer = "mnist_cnn.cli:infer_main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
