@@ -1,4 +1,6 @@
+
 from pathlib import Path
+import json
 
 import pytest
 
@@ -29,7 +31,22 @@ def test_registry_loads_selected_model():
 
 
 def test_registry_missing_checkpoint_is_clear(tmp_path):
-    registry = ModelRegistry(tmp_path, CHECKPOINT_DIR / "metadata.json")
+    metadata_path = tmp_path / "metadata.json"
+    metadata_path.write_text(
+        json.dumps({
+            "models": [
+                {
+                    "model_id": "fc",
+                    "checkpoint_filename": "fc.keras",
+                    "parameter_count": 101770,
+                }
+            ]
+        }),
+        encoding="utf-8",
+    )
+
+    registry = ModelRegistry(tmp_path, metadata_path)
+
     with pytest.raises(ModelRegistryError, match="checkpoint.*fc.*not found"):
         registry.get_model("fc")
 
