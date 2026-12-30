@@ -1,7 +1,7 @@
-tensorflow>=2.15,<3
-numpy>=1.24
+tensorflow==2.21.0
+numpy>=1.26,<2.2
+streamlit
+streamlit-drawable-canvas
 matplotlib>=3.7
 scikit-learn>=1.3
 Pillow>=10
-streamlit
-streamlit-drawable-canvas
