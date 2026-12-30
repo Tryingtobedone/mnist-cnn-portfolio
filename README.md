@@ -1,4 +1,4 @@
-k# MNIST CNN Portfolio
+# MNIST CNN Portfolio
 
 An interactive handwritten digit recognition project built with Python, TensorFlow, and Streamlit. This project explores three neural network architectures trained on the MNIST dataset and provides an interactive environment to inspect their predictions and internal behavior.
 
